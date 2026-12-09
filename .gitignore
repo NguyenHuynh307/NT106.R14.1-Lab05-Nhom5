@@ -1,0 +1,16 @@
+# Build & IDE
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.cache
+*.log
+
+# Secret & Mail Credentials (Tuyet doi khong push len GitHub)
+mail_config.json
+appsettings.local.json
+secrets.json
+*.env
+.env*
