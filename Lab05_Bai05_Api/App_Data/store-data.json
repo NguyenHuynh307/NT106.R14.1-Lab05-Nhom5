@@ -1,0 +1,135 @@
+{
+  "Users": [
+    {
+      "Id": "user-demo-1",
+      "Username": "demo_user",
+      "Email": "demo@example.com",
+      "FirstName": "Minh",
+      "LastName": "Nguy\u1EC5n",
+      "Phone": "0901234567",
+      "Birthday": "2005-01-01T00:00:00",
+      "Language": "vi",
+      "Sex": "Nam",
+      "PasswordHash": "R9LeE3PBAZEd/OnvI8oNr54we7tPQkh5K4BuAK4LPAk=",
+      "PasswordSalt": "hXXNNdsL7328TUCJKZe2Kg==",
+      "CreatedAt": "2026-12-10T15:18:12.1946505Z"
+    }
+  ],
+  "TokensToUserId": {
+    "0IgNGb\u002BZFkSHnVp33C9SCg==4a94165a00994ec39b140a845bdedc57": "user-demo-1",
+    "jQoIqNeqMEqgXHs6FbNqow==c609d9903c4f4939b9e01c78893b79e0": "user-demo-1",
+    "X/S6pdN8ZUqGzLPBwXIAEw==fe624421e13b4a47b6951d6023957184": "user-demo-1"
+  },
+  "Foods": [
+    {
+      "Id": "food-1",
+      "Name": "C\u01A1m t\u1EA5m s\u01B0\u1EDDn b\u00EC ch\u1EA3",
+      "Price": 45000,
+      "Address": "Qu\u1EADn 1, TP.HCM",
+      "Description": "M\u00F3n \u0103n g\u1EE3i \u00FD m\u1EB7c \u0111\u1ECBnh \u0111\u1EC3 ki\u1EC3m th\u1EED API",
+      "Image": "",
+      "CreatedByUserId": "user-demo-1",
+      "CreatedByUsername": "demo_user",
+      "CreatedAt": "2026-12-10T15:10:12.1972289Z"
+    },
+    {
+      "Id": "food-2",
+      "Name": "Ph\u1EDF b\u00F2 t\u00E1i n\u1EA1m",
+      "Price": 55000,
+      "Address": "Qu\u1EADn 3, TP.HCM",
+      "Description": "M\u00F3n \u0103n g\u1EE3i \u00FD m\u1EB7c \u0111\u1ECBnh \u0111\u1EC3 ki\u1EC3m th\u1EED API",
+      "Image": "",
+      "CreatedByUserId": "user-demo-1",
+      "CreatedByUsername": "demo_user",
+      "CreatedAt": "2026-12-10T15:11:12.1973878Z"
+    },
+    {
+      "Id": "food-3",
+      "Name": "B\u00FAn ch\u1EA3 H\u00E0 N\u1ED9i",
+      "Price": 50000,
+      "Address": "Qu\u1EADn 5, TP.HCM",
+      "Description": "M\u00F3n \u0103n g\u1EE3i \u00FD m\u1EB7c \u0111\u1ECBnh \u0111\u1EC3 ki\u1EC3m th\u1EED API",
+      "Image": "",
+      "CreatedByUserId": "user-demo-1",
+      "CreatedByUsername": "demo_user",
+      "CreatedAt": "2026-12-10T15:12:12.1973898Z"
+    },
+    {
+      "Id": "food-4",
+      "Name": "B\u00E1nh m\u00EC th\u1ECBt n\u01B0\u1EDBng",
+      "Price": 25000,
+      "Address": "Th\u1EE7 \u0110\u1EE9c, TP.HCM",
+      "Description": "M\u00F3n \u0103n g\u1EE3i \u00FD m\u1EB7c \u0111\u1ECBnh \u0111\u1EC3 ki\u1EC3m th\u1EED API",
+      "Image": "",
+      "CreatedByUserId": "user-demo-1",
+      "CreatedByUsername": "demo_user",
+      "CreatedAt": "2026-12-10T15:13:12.1973905Z"
+    },
+    {
+      "Id": "food-5",
+      "Name": "H\u1EE7 ti\u1EBFu Nam Vang",
+      "Price": 48000,
+      "Address": "Qu\u1EADn 10, TP.HCM",
+      "Description": "M\u00F3n \u0103n g\u1EE3i \u00FD m\u1EB7c \u0111\u1ECBnh \u0111\u1EC3 ki\u1EC3m th\u1EED API",
+      "Image": "",
+      "CreatedByUserId": "user-demo-1",
+      "CreatedByUsername": "demo_user",
+      "CreatedAt": "2026-12-10T15:14:12.1973913Z"
+    },
+    {
+      "Id": "food-6",
+      "Name": "C\u01A1m g\u00E0 x\u1ED1i m\u1EE1",
+      "Price": 45000,
+      "Address": "Ph\u00FA Nhu\u1EADn, TP.HCM",
+      "Description": "M\u00F3n \u0103n g\u1EE3i \u00FD m\u1EB7c \u0111\u1ECBnh \u0111\u1EC3 ki\u1EC3m th\u1EED API",
+      "Image": "",
+      "CreatedByUserId": "user-demo-1",
+      "CreatedByUsername": "demo_user",
+      "CreatedAt": "2026-12-10T15:15:12.1973946Z"
+    },
+    {
+      "Id": "food-7",
+      "Name": "B\u00FAn ri\u00EAu cua \u0111\u1ED3ng",
+      "Price": 42000,
+      "Address": "B\u00ECnh Th\u1EA1nh, TP.HCM",
+      "Description": "M\u00F3n \u0103n g\u1EE3i \u00FD m\u1EB7c \u0111\u1ECBnh \u0111\u1EC3 ki\u1EC3m th\u1EED API",
+      "Image": "",
+      "CreatedByUserId": "user-demo-1",
+      "CreatedByUsername": "demo_user",
+      "CreatedAt": "2026-12-10T15:16:12.1973953Z"
+    },
+    {
+      "Id": "food-8",
+      "Name": "M\u00EC qu\u1EA3ng g\u00E0",
+      "Price": 45000,
+      "Address": "Qu\u1EADn 1, TP.HCM",
+      "Description": "M\u00F3n \u0103n g\u1EE3i \u00FD m\u1EB7c \u0111\u1ECBnh \u0111\u1EC3 ki\u1EC3m th\u1EED API",
+      "Image": "",
+      "CreatedByUserId": "user-demo-1",
+      "CreatedByUsername": "demo_user",
+      "CreatedAt": "2026-12-10T15:17:12.197396Z"
+    },
+    {
+      "Id": "42df0168646847458a3f31569640c331",
+      "Name": "B\u00F9n b\u00F2 Hu\u1EBF",
+      "Price": 35000,
+      "Address": "Qu\u1EADn Ph\u00FA Xu\u00E2n, TP.Hu\u1EBF",
+      "Description": "Ngon\r\n[EmailSender: Nguy\u1EC5n Minh]",
+      "Image": "C:\\Users\\ASUS\\Downloads\\unnamed-(50)-(1).jpg",
+      "CreatedByUserId": "user-demo-1",
+      "CreatedByUsername": "demo_user",
+      "CreatedAt": "2026-12-10T15:21:31.738734Z"
+    },
+    {
+      "Id": "57b08dc877e54e23a7b2835f6f723ab2",
+      "Name": "Ch\u1EA3 m\u1EF1c",
+      "Price": 30000,
+      "Address": "TP.H\u1EA1 Long, Qu\u1EA3ng Ninh",
+      "Description": "Ngon\r\n[EmailSender: Ng\u01B0\u1EDDi \u1EA9n danh]",
+      "Image": "C:\\Users\\ASUS\\Downloads\\images (9).jpg",
+      "CreatedByUserId": "user-demo-1",
+      "CreatedByUsername": "demo_user",
+      "CreatedAt": "2026-12-10T15:22:23.4749798Z"
+    }
+  ]
+}
