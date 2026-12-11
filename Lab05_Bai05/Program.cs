@@ -1,11 +1,20 @@
-namespace Lab05_Bai05;
+using System;
+using System.Windows.Forms;
 
-internal static class Program
+namespace Lab05_Bai05
 {
-    [STAThread]
-    static void Main()
+    internal static class Program
     {
-        ApplicationConfiguration.Initialize();
-        Application.Run(new FormMain());
+        [STAThread]
+        static void Main()
+        {
+            ApplicationConfiguration.Initialize();
+
+            using var loginForm = new FormDangNhap();
+            if (loginForm.ShowDialog() == DialogResult.OK)
+            {
+                Application.Run(new FormTrangChinh());
+            }
+        }
     }
 }
