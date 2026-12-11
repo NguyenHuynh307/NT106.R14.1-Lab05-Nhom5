@@ -14,26 +14,21 @@ public partial class FormMain : Form
     private static readonly Color BgCream = Color.FromArgb(250, 246, 245);
     private static readonly Color CardWhite = Color.White;
     private static readonly Color CardBorder = Color.FromArgb(234, 224, 223);
-    private static readonly Color InputBorder = Color.FromArgb(216, 203, 203);
     private static readonly Color PrimaryBurgundy = Color.FromArgb(122, 22, 49);
     private static readonly Color PrimaryHover = Color.FromArgb(148, 29, 61);
     private static readonly Color SoftBlush = Color.FromArgb(246, 233, 236);
-    private static readonly Color BlushHover = Color.FromArgb(237, 215, 221);
     private static readonly Color RowAlt = Color.FromArgb(252, 249, 249);
     private static readonly Color TextDark = Color.FromArgb(31, 26, 28);
     private static readonly Color TextMuted = Color.FromArgb(111, 98, 102);
 
     private bool _showPassword;
-    private bool _usePop3 = true;
-    private int _mailLimit = 20;
 
     public FormMain()
     {
         InitializeComponent();
         DoubleBuffered = true;
+        cboProtocol.SelectedIndex = 0; // Mặc định POP3
         ApplyCineplexPolish();
-        UpdateProtocolButtons();
-        UpdateLimitDisplay();
         AdjustColumns();
     }
 
@@ -41,39 +36,16 @@ public partial class FormMain : Form
     {
         BackColor = BgCream;
 
-        StyleCard(pnlAuthCard, 14, CardBorder);
-        StyleCard(pnlListCard, 14, CardBorder);
-        StyleCard(pnlTotalStat, 12, Color.FromArgb(230, 205, 212));
-        StyleCard(pnlRecentStat, 12, Color.FromArgb(230, 205, 212));
+        pnlAuthCard.Resize += (_, _) => pnlAuthCard.Invalidate();
+        pnlListCard.Resize += (_, _) => pnlListCard.Invalidate();
+        pnlAuthCard.Paint += DrawCardBorder;
+        pnlListCard.Paint += DrawCardBorder;
+        pnlTotalStat.Paint += DrawPillBorder;
+        pnlRecentStat.Paint += DrawPillBorder;
 
-        // Ô nhập bo tròn kiểu Cineplex (viền đổi sang đỏ đô khi focus)
-        StyleInputWrapper(pnlEmailWrap, txtEmail);
-        StyleInputWrapper(pnlPwdWrap, txtPassword);
-        StyleCard(pnlProtoWrap, 10, InputBorder);
-        StyleCard(pnlLimitWrap, 10, InputBorder);
-
-        // Nút bo tròn
-        ApplyRoundedRegion(btnLogin, 10);
-        btnLogin.Resize += (_, _) => ApplyRoundedRegion(btnLogin, 10);
         btnLogin.MouseEnter += (_, _) => btnLogin.BackColor = PrimaryHover;
         btnLogin.MouseLeave += (_, _) => btnLogin.BackColor = PrimaryBurgundy;
 
-        ApplyRoundedRegion(btnTogglePwd, 7);
-        btnTogglePwd.Resize += (_, _) => ApplyRoundedRegion(btnTogglePwd, 7);
-        btnTogglePwd.MouseEnter += (_, _) => btnTogglePwd.BackColor = BlushHover;
-        btnTogglePwd.MouseLeave += (_, _) => btnTogglePwd.BackColor = SoftBlush;
-
-        ApplyRoundedRegion(btnPop3, 8);
-        ApplyRoundedRegion(btnImap, 8);
-
-        ApplyRoundedRegion(btnMinus, 14);
-        ApplyRoundedRegion(btnPlus, 14);
-        btnMinus.MouseEnter += (_, _) => btnMinus.BackColor = BlushHover;
-        btnMinus.MouseLeave += (_, _) => btnMinus.BackColor = SoftBlush;
-        btnPlus.MouseEnter += (_, _) => btnPlus.BackColor = BlushHover;
-        btnPlus.MouseLeave += (_, _) => btnPlus.BackColor = SoftBlush;
-
-        // ListView vẽ lại header & dòng, tự giãn kín 100% chiều ngang
         lvEmails.OwnerDraw = true;
         lvEmails.DrawColumnHeader += LvEmails_DrawColumnHeader;
         lvEmails.DrawItem += (_, e) => e.DrawDefault = false;
@@ -81,110 +53,33 @@ public partial class FormMain : Form
         lvEmails.Resize += (_, _) => AdjustColumns();
     }
 
-    private static GraphicsPath CreateRoundedPath(Rectangle rect, int radius)
-    {
-        var path = new GraphicsPath();
-        int d = radius * 2;
-        path.AddArc(rect.X, rect.Y, d, d, 180, 90);
-        path.AddArc(rect.Right - d, rect.Y, d, d, 270, 90);
-        path.AddArc(rect.Right - d, rect.Bottom - d, d, d, 0, 90);
-        path.AddArc(rect.X, rect.Bottom - d, d, d, 90, 90);
-        path.CloseFigure();
-        return path;
-    }
-
-    private static void ApplyRoundedRegion(Control ctrl, int radius)
-    {
-        if (ctrl.Width <= 0 || ctrl.Height <= 0) return;
-        using var path = CreateRoundedPath(new Rectangle(0, 0, ctrl.Width, ctrl.Height), radius);
-        ctrl.Region = new Region(path);
-    }
-
-    private static void StyleCard(Panel panel, int radius, Color borderColor)
-    {
-        panel.Resize += (_, _) => panel.Invalidate();
-        panel.Paint += (_, e) =>
-        {
-            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-            var rect = new Rectangle(0, 0, panel.Width - 1, panel.Height - 1);
-            using var path = CreateRoundedPath(rect, radius);
-            using var brush = new SolidBrush(panel.BackColor);
-            using var pen = new Pen(borderColor, 1f);
-            e.Graphics.FillPath(brush, path);
-            e.Graphics.DrawPath(pen, path);
-        };
-    }
-
-    private static void StyleInputWrapper(Panel wrap, Control inner)
-    {
-        wrap.Tag = false;
-        inner.Enter += (_, _) => { wrap.Tag = true; wrap.Invalidate(); };
-        inner.Leave += (_, _) => { wrap.Tag = false; wrap.Invalidate(); };
-        wrap.Click += (_, _) => inner.Focus();
-        wrap.Resize += (_, _) => wrap.Invalidate();
-        wrap.Paint += (_, e) =>
-        {
-            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-            bool focused = wrap.Tag is true;
-            var rect = new Rectangle(0, 0, wrap.Width - 1, wrap.Height - 1);
-            using var path = CreateRoundedPath(rect, 10);
-            using var bgBrush = new SolidBrush(CardWhite);
-            using var pen = new Pen(focused ? PrimaryBurgundy : InputBorder, focused ? 1.8f : 1.1f);
-            e.Graphics.FillPath(bgBrush, path);
-            e.Graphics.DrawPath(pen, path);
-        };
-    }
-
-    private void UpdateProtocolButtons()
-    {
-        btnPop3.BackColor = _usePop3 ? PrimaryBurgundy : Color.Transparent;
-        btnPop3.ForeColor = _usePop3 ? Color.White : TextMuted;
-        btnImap.BackColor = !_usePop3 ? PrimaryBurgundy : Color.Transparent;
-        btnImap.ForeColor = !_usePop3 ? Color.White : TextMuted;
-    }
-
-    private void UpdateLimitDisplay()
-    {
-        lblLimitVal.Text = _mailLimit.ToString();
-    }
-
-    private void btnPop3_Click(object? sender, EventArgs e)
-    {
-        _usePop3 = true;
-        UpdateProtocolButtons();
-    }
-
-    private void btnImap_Click(object? sender, EventArgs e)
-    {
-        _usePop3 = false;
-        UpdateProtocolButtons();
-    }
-
-    private void btnMinus_Click(object? sender, EventArgs e)
-    {
-        if (_mailLimit > 5) _mailLimit -= 5;
-        else if (_mailLimit > 1) _mailLimit -= 1;
-        UpdateLimitDisplay();
-    }
-
-    private void btnPlus_Click(object? sender, EventArgs e)
-    {
-        if (_mailLimit < 100) _mailLimit = Math.Min(100, _mailLimit + 5);
-        UpdateLimitDisplay();
-    }
-
     private void AdjustColumns()
     {
         int avail = lvEmails.ClientSize.Width - 4;
         if (avail <= 240) return;
 
-        int wDate = Math.Max(165, (int)(avail * 0.18));
-        int wFrom = Math.Max(260, (int)(avail * 0.34));
+        int wDate = Math.Max(165, (int)(avail * 0.20));
+        int wFrom = Math.Max(260, (int)(avail * 0.35));
         int wSubj = Math.Max(260, avail - wFrom - wDate);
 
         colSubject.Width = wSubj;
         colFrom.Width = wFrom;
         colDate.Width = wDate;
+    }
+
+    private static void DrawCardBorder(object? sender, PaintEventArgs e)
+    {
+        if (sender is not Control ctrl) return;
+        e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        using var pen = new Pen(CardBorder, 1f);
+        e.Graphics.DrawRectangle(pen, 0, 0, ctrl.Width - 1, ctrl.Height - 1);
+    }
+
+    private static void DrawPillBorder(object? sender, PaintEventArgs e)
+    {
+        if (sender is not Control ctrl) return;
+        using var pen = new Pen(Color.FromArgb(230, 205, 212), 1f);
+        e.Graphics.DrawRectangle(pen, 0, 0, ctrl.Width - 1, ctrl.Height - 1);
     }
 
     private void LvEmails_DrawColumnHeader(object? sender, DrawListViewColumnHeaderEventArgs e)
@@ -196,7 +91,7 @@ public partial class FormMain : Form
         e.Graphics.DrawLine(borderPen, e.Bounds.Left, e.Bounds.Bottom - 1, e.Bounds.Right, e.Bounds.Bottom - 1);
         e.Graphics.DrawLine(borderPen, e.Bounds.Right - 1, e.Bounds.Top + 4, e.Bounds.Right - 1, e.Bounds.Bottom - 4);
 
-        var textRect = new Rectangle(e.Bounds.X + 12, e.Bounds.Y, e.Bounds.Width - 16, e.Bounds.Height);
+        var textRect = new Rectangle(e.Bounds.X + 10, e.Bounds.Y, e.Bounds.Width - 14, e.Bounds.Height);
         using var headerFont = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
         TextRenderer.DrawText(
             e.Graphics,
@@ -221,7 +116,7 @@ public partial class FormMain : Form
         using var linePen = new Pen(Color.FromArgb(242, 235, 234));
         e.Graphics.DrawLine(linePen, e.Bounds.Left, e.Bounds.Bottom - 1, e.Bounds.Right, e.Bounds.Bottom - 1);
 
-        var textRect = new Rectangle(e.Bounds.X + 12, e.Bounds.Y, e.Bounds.Width - 16, e.Bounds.Height);
+        var textRect = new Rectangle(e.Bounds.X + 10, e.Bounds.Y, e.Bounds.Width - 14, e.Bounds.Height);
         using var font = e.ColumnIndex == 0
             ? new Font("Segoe UI Semibold", 9.5F, FontStyle.Regular)
             : new Font("Segoe UI", 9F, FontStyle.Regular);
@@ -257,8 +152,8 @@ public partial class FormMain : Form
             return;
         }
 
-        bool usePop3 = _usePop3;
-        int limit = _mailLimit;
+        bool usePop3 = cboProtocol.SelectedIndex == 0;
+        int limit = (int)numLimit.Value;
 
         SetLoadingState(true, usePop3
             ? "Đang kết nối POP3 (pop.gmail.com:995 SSL)..."
@@ -304,7 +199,7 @@ public partial class FormMain : Form
             lblStatus.ForeColor = PrimaryBurgundy;
             lblStatus.Text = $"Đăng nhập thất bại: {ex.Message}";
             MessageBox.Show(
-                $"Xác thực thất bại: {ex.Message}\n\nVui lòng kiểm tra lại Email, mã App Password 16 ký tự và cài đặt POP trong Gmail.",
+                $"Xác thực thất bại: {ex.Message}\nVui lòng kiểm tra lại Email, Gmail App Password (16 ký tự) và đảm bảo đã bật POP trong cài đặt Gmail.",
                 "Lỗi xác thực",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
@@ -390,10 +285,8 @@ public partial class FormMain : Form
         txtEmail.Enabled = !isLoading;
         txtPassword.Enabled = !isLoading;
         btnTogglePwd.Enabled = !isLoading;
-        btnPop3.Enabled = !isLoading;
-        btnImap.Enabled = !isLoading;
-        btnMinus.Enabled = !isLoading;
-        btnPlus.Enabled = !isLoading;
+        cboProtocol.Enabled = !isLoading;
+        numLimit.Enabled = !isLoading;
         Cursor = isLoading ? Cursors.WaitCursor : Cursors.Default;
 
         if (statusText is not null)

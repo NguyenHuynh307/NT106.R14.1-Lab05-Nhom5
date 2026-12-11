@@ -17,23 +17,14 @@ partial class FormMain
     private Label lblRecentValue = null!;
     private Panel pnlAuthCard = null!;
     private Label lblEmail = null!;
-    private Panel pnlEmailWrap = null!;
-    private Label lblEmailIcon = null!;
     private TextBox txtEmail = null!;
     private Label lblPassword = null!;
-    private Panel pnlPwdWrap = null!;
-    private Label lblPwdIcon = null!;
     private TextBox txtPassword = null!;
     private Button btnTogglePwd = null!;
     private Label lblProtocol = null!;
-    private Panel pnlProtoWrap = null!;
-    private Button btnPop3 = null!;
-    private Button btnImap = null!;
+    private ComboBox cboProtocol = null!;
     private Label lblLimit = null!;
-    private Panel pnlLimitWrap = null!;
-    private Button btnMinus = null!;
-    private Label lblLimitVal = null!;
-    private Button btnPlus = null!;
+    private NumericUpDown numLimit = null!;
     private Button btnLogin = null!;
     private Panel pnlListCard = null!;
     private Label lblListHeader = null!;
@@ -67,23 +58,14 @@ partial class FormMain
         lblRecentValue = new Label();
         pnlAuthCard = new Panel();
         lblEmail = new Label();
-        pnlEmailWrap = new Panel();
-        lblEmailIcon = new Label();
         txtEmail = new TextBox();
         lblPassword = new Label();
-        pnlPwdWrap = new Panel();
-        lblPwdIcon = new Label();
         txtPassword = new TextBox();
         btnTogglePwd = new Button();
         lblProtocol = new Label();
-        pnlProtoWrap = new Panel();
-        btnPop3 = new Button();
-        btnImap = new Button();
+        cboProtocol = new ComboBox();
         lblLimit = new Label();
-        pnlLimitWrap = new Panel();
-        btnMinus = new Button();
-        lblLimitVal = new Label();
-        btnPlus = new Button();
+        numLimit = new NumericUpDown();
         btnLogin = new Button();
         pnlListCard = new Panel();
         lblListHeader = new Label();
@@ -92,22 +74,18 @@ partial class FormMain
         colFrom = new ColumnHeader();
         colDate = new ColumnHeader();
         lblStatus = new Label();
+        ((System.ComponentModel.ISupportInitialize)numLimit).BeginInit();
         pnlHeader.SuspendLayout();
         pnlTotalStat.SuspendLayout();
         pnlRecentStat.SuspendLayout();
         pnlAuthCard.SuspendLayout();
-        pnlEmailWrap.SuspendLayout();
-        pnlPwdWrap.SuspendLayout();
-        pnlProtoWrap.SuspendLayout();
-        pnlLimitWrap.SuspendLayout();
         pnlListCard.SuspendLayout();
         SuspendLayout();
 
-        // pnlHeader
         pnlHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         pnlHeader.BackColor = Color.FromArgb(250, 246, 245);
         pnlHeader.Location = new Point(20, 14);
-        pnlHeader.Size = new Size(1060, 74);
+        pnlHeader.Size = new Size(920, 74);
 
         pnlAccentBar.BackColor = Color.FromArgb(122, 22, 49);
         pnlAccentBar.Location = new Point(0, 6);
@@ -133,10 +111,9 @@ partial class FormMain
         lblSubtitle.Location = new Point(16, 54);
         lblSubtitle.Text = "Xác thực an toàn bằng Gmail App Password qua kết nối SSL/TLS (MailKit)";
 
-        // Stat pills
         pnlTotalStat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         pnlTotalStat.BackColor = Color.FromArgb(246, 233, 236);
-        pnlTotalStat.Location = new Point(808, 10);
+        pnlTotalStat.Location = new Point(668, 10);
         pnlTotalStat.Size = new Size(118, 56);
 
         lblTotalTitle.AutoSize = false;
@@ -160,7 +137,7 @@ partial class FormMain
 
         pnlRecentStat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         pnlRecentStat.BackColor = Color.FromArgb(246, 233, 236);
-        pnlRecentStat.Location = new Point(938, 10);
+        pnlRecentStat.Location = new Point(798, 10);
         pnlRecentStat.Size = new Size(122, 56);
 
         lblRecentTitle.AutoSize = false;
@@ -189,167 +166,78 @@ partial class FormMain
         pnlHeader.Controls.Add(lblBrandTag);
         pnlHeader.Controls.Add(pnlAccentBar);
 
-        // pnlAuthCard
         pnlAuthCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         pnlAuthCard.BackColor = Color.White;
         pnlAuthCard.Location = new Point(20, 96);
-        pnlAuthCard.Size = new Size(1060, 98);
+        pnlAuthCard.Size = new Size(920, 114);
 
-        // Email với icon ✉
         lblEmail.AutoSize = true;
         lblEmail.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
         lblEmail.ForeColor = Color.FromArgb(31, 26, 28);
-        lblEmail.Location = new Point(18, 14);
+        lblEmail.Location = new Point(18, 16);
         lblEmail.Text = "Email *";
 
-        pnlEmailWrap.BackColor = Color.White;
-        pnlEmailWrap.Location = new Point(18, 38);
-        pnlEmailWrap.Size = new Size(275, 42);
-
-        lblEmailIcon.AutoSize = false;
-        lblEmailIcon.Font = new Font("Segoe UI Symbol", 11F);
-        lblEmailIcon.ForeColor = Color.FromArgb(135, 118, 123);
-        lblEmailIcon.Location = new Point(10, 10);
-        lblEmailIcon.Size = new Size(22, 22);
-        lblEmailIcon.Text = "✉";
-        lblEmailIcon.TextAlign = ContentAlignment.MiddleCenter;
-
-        txtEmail.BackColor = Color.White;
-        txtEmail.BorderStyle = BorderStyle.None;
+        txtEmail.BorderStyle = BorderStyle.FixedSingle;
         txtEmail.Font = new Font("Segoe UI", 10F);
-        txtEmail.ForeColor = Color.FromArgb(31, 26, 28);
-        txtEmail.Location = new Point(36, 11);
+        txtEmail.Location = new Point(18, 37);
         txtEmail.PlaceholderText = "Nhập địa chỉ Gmail của bạn";
-        txtEmail.Size = new Size(228, 20);
-        pnlEmailWrap.Controls.Add(txtEmail);
-        pnlEmailWrap.Controls.Add(lblEmailIcon);
+        txtEmail.Size = new Size(275, 25);
 
-        // App Password với icon khóa & nút Hiện bên trong
         lblPassword.AutoSize = true;
         lblPassword.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
         lblPassword.ForeColor = Color.FromArgb(31, 26, 28);
-        lblPassword.Location = new Point(308, 14);
+        lblPassword.Location = new Point(310, 16);
         lblPassword.Text = "App Password *";
 
-        pnlPwdWrap.BackColor = Color.White;
-        pnlPwdWrap.Location = new Point(308, 38);
-        pnlPwdWrap.Size = new Size(268, 42);
-
-        lblPwdIcon.AutoSize = false;
-        lblPwdIcon.Font = new Font("Segoe UI Symbol", 10.5F);
-        lblPwdIcon.ForeColor = Color.FromArgb(135, 118, 123);
-        lblPwdIcon.Location = new Point(10, 10);
-        lblPwdIcon.Size = new Size(22, 22);
-        lblPwdIcon.Text = "🔒";
-        lblPwdIcon.TextAlign = ContentAlignment.MiddleCenter;
-
-        txtPassword.BackColor = Color.White;
-        txtPassword.BorderStyle = BorderStyle.None;
+        txtPassword.BorderStyle = BorderStyle.FixedSingle;
         txtPassword.Font = new Font("Segoe UI", 10F);
-        txtPassword.ForeColor = Color.FromArgb(31, 26, 28);
-        txtPassword.Location = new Point(36, 11);
+        txtPassword.Location = new Point(310, 37);
         txtPassword.PlaceholderText = "Mã ứng dụng 16 ký tự";
-        txtPassword.Size = new Size(168, 20);
+        txtPassword.Size = new Size(215, 25);
         txtPassword.UseSystemPasswordChar = true;
 
         btnTogglePwd.BackColor = Color.FromArgb(246, 233, 236);
-        btnTogglePwd.Cursor = Cursors.Hand;
-        btnTogglePwd.FlatAppearance.BorderSize = 0;
+        btnTogglePwd.FlatAppearance.BorderColor = Color.FromArgb(234, 224, 223);
         btnTogglePwd.FlatStyle = FlatStyle.Flat;
         btnTogglePwd.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
         btnTogglePwd.ForeColor = Color.FromArgb(122, 22, 49);
-        btnTogglePwd.Location = new Point(210, 8);
-        btnTogglePwd.Size = new Size(50, 26);
+        btnTogglePwd.Location = new Point(529, 37);
+        btnTogglePwd.Size = new Size(50, 25);
         btnTogglePwd.Text = "Hiện";
         btnTogglePwd.UseVisualStyleBackColor = false;
         btnTogglePwd.Click += btnTogglePwd_Click;
 
-        pnlPwdWrap.Controls.Add(btnTogglePwd);
-        pnlPwdWrap.Controls.Add(txtPassword);
-        pnlPwdWrap.Controls.Add(lblPwdIcon);
-
-        // Giao thức dạng Segmented Toggle (POP3 | IMAP) kiểu Cineplex
         lblProtocol.AutoSize = true;
         lblProtocol.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
         lblProtocol.ForeColor = Color.FromArgb(31, 26, 28);
-        lblProtocol.Location = new Point(590, 14);
+        lblProtocol.Location = new Point(596, 16);
         lblProtocol.Text = "Giao thức";
 
-        pnlProtoWrap.BackColor = Color.FromArgb(248, 241, 243);
-        pnlProtoWrap.Location = new Point(590, 38);
-        pnlProtoWrap.Size = new Size(176, 42);
+        cboProtocol.DropDownStyle = ComboBoxStyle.DropDownList;
+        cboProtocol.FlatStyle = FlatStyle.Flat;
+        cboProtocol.Font = new Font("Segoe UI", 9.5F);
+        cboProtocol.Items.AddRange(new object[]
+        {
+            "POP3 (pop.gmail.com:995)",
+            "IMAP (imap.gmail.com:993)"
+        });
+        cboProtocol.Location = new Point(596, 37);
+        cboProtocol.Size = new Size(210, 24);
 
-        btnPop3.Cursor = Cursors.Hand;
-        btnPop3.FlatAppearance.BorderSize = 0;
-        btnPop3.FlatStyle = FlatStyle.Flat;
-        btnPop3.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-        btnPop3.Location = new Point(4, 4);
-        btnPop3.Size = new Size(82, 34);
-        btnPop3.Text = "POP3";
-        btnPop3.UseVisualStyleBackColor = false;
-        btnPop3.Click += btnPop3_Click;
-
-        btnImap.Cursor = Cursors.Hand;
-        btnImap.FlatAppearance.BorderSize = 0;
-        btnImap.FlatStyle = FlatStyle.Flat;
-        btnImap.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-        btnImap.Location = new Point(90, 4);
-        btnImap.Size = new Size(82, 34);
-        btnImap.Text = "IMAP";
-        btnImap.UseVisualStyleBackColor = false;
-        btnImap.Click += btnImap_Click;
-
-        pnlProtoWrap.Controls.Add(btnPop3);
-        pnlProtoWrap.Controls.Add(btnImap);
-
-        // Số thư dạng Stepper (- 20 +) giống Cineplex
         lblLimit.AutoSize = true;
         lblLimit.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
         lblLimit.ForeColor = Color.FromArgb(31, 26, 28);
-        lblLimit.Location = new Point(780, 14);
+        lblLimit.Location = new Point(820, 16);
         lblLimit.Text = "Số thư";
 
-        pnlLimitWrap.BackColor = Color.White;
-        pnlLimitWrap.Location = new Point(780, 38);
-        pnlLimitWrap.Size = new Size(116, 42);
+        numLimit.BorderStyle = BorderStyle.FixedSingle;
+        numLimit.Font = new Font("Segoe UI", 9.5F);
+        numLimit.Location = new Point(820, 37);
+        numLimit.Maximum = 100;
+        numLimit.Minimum = 1;
+        numLimit.Size = new Size(78, 24);
+        numLimit.Value = 20;
 
-        btnMinus.BackColor = Color.FromArgb(246, 233, 236);
-        btnMinus.Cursor = Cursors.Hand;
-        btnMinus.FlatAppearance.BorderSize = 0;
-        btnMinus.FlatStyle = FlatStyle.Flat;
-        btnMinus.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-        btnMinus.ForeColor = Color.FromArgb(122, 22, 49);
-        btnMinus.Location = new Point(6, 7);
-        btnMinus.Size = new Size(28, 28);
-        btnMinus.Text = "−";
-        btnMinus.UseVisualStyleBackColor = false;
-        btnMinus.Click += btnMinus_Click;
-
-        lblLimitVal.AutoSize = false;
-        lblLimitVal.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-        lblLimitVal.ForeColor = Color.FromArgb(31, 26, 28);
-        lblLimitVal.Location = new Point(36, 7);
-        lblLimitVal.Size = new Size(44, 28);
-        lblLimitVal.Text = "20";
-        lblLimitVal.TextAlign = ContentAlignment.MiddleCenter;
-
-        btnPlus.BackColor = Color.FromArgb(246, 233, 236);
-        btnPlus.Cursor = Cursors.Hand;
-        btnPlus.FlatAppearance.BorderSize = 0;
-        btnPlus.FlatStyle = FlatStyle.Flat;
-        btnPlus.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-        btnPlus.ForeColor = Color.FromArgb(122, 22, 49);
-        btnPlus.Location = new Point(82, 7);
-        btnPlus.Size = new Size(28, 28);
-        btnPlus.Text = "+";
-        btnPlus.UseVisualStyleBackColor = false;
-        btnPlus.Click += btnPlus_Click;
-
-        pnlLimitWrap.Controls.Add(btnPlus);
-        pnlLimitWrap.Controls.Add(lblLimitVal);
-        pnlLimitWrap.Controls.Add(btnMinus);
-
-        // Nút Đăng nhập bo tròn cùng hàng
         btnLogin.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         btnLogin.BackColor = Color.FromArgb(122, 22, 49);
         btnLogin.Cursor = Cursors.Hand;
@@ -357,27 +245,27 @@ partial class FormMain
         btnLogin.FlatStyle = FlatStyle.Flat;
         btnLogin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
         btnLogin.ForeColor = Color.White;
-        btnLogin.Location = new Point(910, 38);
-        btnLogin.Size = new Size(134, 42);
+        btnLogin.Location = new Point(738, 70);
+        btnLogin.Size = new Size(160, 34);
         btnLogin.Text = "Đăng nhập  →";
         btnLogin.UseVisualStyleBackColor = false;
         btnLogin.Click += btnLogin_Click;
 
         pnlAuthCard.Controls.Add(btnLogin);
-        pnlAuthCard.Controls.Add(pnlLimitWrap);
+        pnlAuthCard.Controls.Add(numLimit);
         pnlAuthCard.Controls.Add(lblLimit);
-        pnlAuthCard.Controls.Add(pnlProtoWrap);
+        pnlAuthCard.Controls.Add(cboProtocol);
         pnlAuthCard.Controls.Add(lblProtocol);
-        pnlAuthCard.Controls.Add(pnlPwdWrap);
+        pnlAuthCard.Controls.Add(btnTogglePwd);
+        pnlAuthCard.Controls.Add(txtPassword);
         pnlAuthCard.Controls.Add(lblPassword);
-        pnlAuthCard.Controls.Add(pnlEmailWrap);
+        pnlAuthCard.Controls.Add(txtEmail);
         pnlAuthCard.Controls.Add(lblEmail);
 
-        // pnlListCard
         pnlListCard.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         pnlListCard.BackColor = Color.White;
-        pnlListCard.Location = new Point(20, 208);
-        pnlListCard.Size = new Size(1060, 382);
+        pnlListCard.Location = new Point(20, 222);
+        pnlListCard.Size = new Size(920, 348);
 
         lblListHeader.AutoSize = true;
         lblListHeader.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
@@ -386,11 +274,11 @@ partial class FormMain
         lblListHeader.Text = "Danh sách thư đến";
 
         colSubject.Text = "Tiêu đề (Subject)";
-        colSubject.Width = 460;
+        colSubject.Width = 390;
         colFrom.Text = "Người gửi (From)";
-        colFrom.Width = 350;
+        colFrom.Width = 315;
         colDate.Text = "Thời gian";
-        colDate.Width = 185;
+        colDate.Width = 175;
 
         lvEmails.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         lvEmails.BorderStyle = BorderStyle.FixedSingle;
@@ -398,7 +286,7 @@ partial class FormMain
         lvEmails.FullRowSelect = true;
         lvEmails.GridLines = false;
         lvEmails.Location = new Point(16, 40);
-        lvEmails.Size = new Size(1028, 326);
+        lvEmails.Size = new Size(888, 292);
         lvEmails.UseCompatibleStateImageBehavior = false;
         lvEmails.View = View.Details;
         lvEmails.DoubleClick += lvEmails_DoubleClick;
@@ -406,39 +294,32 @@ partial class FormMain
         pnlListCard.Controls.Add(lvEmails);
         pnlListCard.Controls.Add(lblListHeader);
 
-        // lblStatus
         lblStatus.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         lblStatus.AutoSize = false;
         lblStatus.Font = new Font("Segoe UI", 9F);
         lblStatus.ForeColor = Color.FromArgb(111, 98, 102);
-        lblStatus.Location = new Point(22, 598);
-        lblStatus.Size = new Size(1056, 22);
+        lblStatus.Location = new Point(22, 578);
+        lblStatus.Size = new Size(916, 22);
         lblStatus.Text = "Sẵn sàng. Nhập Email và Gmail App Password rồi bấm Đăng nhập.";
 
-        // FormMain
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.FromArgb(250, 246, 245);
-        ClientSize = new Size(1100, 630);
+        ClientSize = new Size(960, 610);
         Controls.Add(lblStatus);
         Controls.Add(pnlListCard);
         Controls.Add(pnlAuthCard);
         Controls.Add(pnlHeader);
-        MinimumSize = new Size(1080, 540);
+        MinimumSize = new Size(940, 520);
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Lab 5 - Bài 03: Đọc Mail (POP3 / IMAP)";
+        ((System.ComponentModel.ISupportInitialize)numLimit).EndInit();
         pnlHeader.ResumeLayout(false);
         pnlHeader.PerformLayout();
         pnlTotalStat.ResumeLayout(false);
         pnlRecentStat.ResumeLayout(false);
         pnlAuthCard.ResumeLayout(false);
         pnlAuthCard.PerformLayout();
-        pnlEmailWrap.ResumeLayout(false);
-        pnlEmailWrap.PerformLayout();
-        pnlPwdWrap.ResumeLayout(false);
-        pnlPwdWrap.PerformLayout();
-        pnlProtoWrap.ResumeLayout(false);
-        pnlLimitWrap.ResumeLayout(false);
         pnlListCard.ResumeLayout(false);
         pnlListCard.PerformLayout();
         ResumeLayout(false);
