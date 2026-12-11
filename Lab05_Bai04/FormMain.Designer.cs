@@ -1,10 +1,17 @@
+#nullable enable
 namespace Lab05_Bai04;
 
 partial class FormMain
 {
-    private System.ComponentModel.IContainer? components = null;
-    private Label lblPlaceholder = null!;
+    /// <summary>
+    ///  Required designer variable.
+    /// </summary>
+    private System.ComponentModel.IContainer components = null;
 
+    /// <summary>
+    ///  Clean up any resources being used.
+    /// </summary>
+    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
     protected override void Dispose(bool disposing)
     {
         if (disposing && (components != null))
@@ -14,23 +21,19 @@ partial class FormMain
         base.Dispose(disposing);
     }
 
+    #region Windows Form Designer generated code
+
+    /// <summary>
+    ///  Required method for Designer support - do not modify
+    ///  the contents of this method with the code editor.
+    /// </summary>
     private void InitializeComponent()
     {
-        lblPlaceholder = new Label();
-        SuspendLayout();
-
-        lblPlaceholder.AutoSize = false;
-        lblPlaceholder.Dock = DockStyle.Fill;
-        lblPlaceholder.Font = new Font("Segoe UI", 12F, FontStyle.Regular);
-        lblPlaceholder.Text = "Bài 04 - Quản lý phòng vé v5";
-        lblPlaceholder.TextAlign = ContentAlignment.MiddleCenter;
-
-        Controls.Add(lblPlaceholder);
-        AutoScaleDimensions = new SizeF(7F, 15F);
+        components = new System.ComponentModel.Container();
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(640, 420);
-        StartPosition = FormStartPosition.CenterScreen;
-        Text = "Bài 04 - Quản lý phòng vé v5";
-        ResumeLayout(false);
+        ClientSize = new Size(800, 450);
+        Text = "Form1";
     }
+
+    #endregion
 }
